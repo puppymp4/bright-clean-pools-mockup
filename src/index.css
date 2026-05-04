@@ -1,0 +1,102 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Satoshi", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Clash Display", ui-sans-serif, system-ui, sans-serif;
+
+  --color-cream-50: #f8fafc;
+  --color-cream-100: #f1f5f9;
+  --color-cream-200: #e2e8f0;
+  --color-ink-900: #0f172a;
+  --color-ink-800: #1e293b;
+  --color-ink-700: #334155;
+  --color-ink-600: #475569;
+
+  --color-lagoon-300: #38bdf8;
+  --color-lagoon-400: #0ea5e9;
+  --color-lagoon-500: #0284c7;
+  --color-lagoon-600: #0369a1;
+  --color-lagoon-700: #075985;
+  --color-lagoon-800: #0c4a6e;
+  --color-lagoon-900: #082f49;
+
+  --color-sand-300: #fde68a;
+  --color-sand-400: #fcd34d;
+  --color-sand-500: #f59e0b;
+  --color-sand-600: #b45309;
+}
+
+@layer base {
+  body {
+    @apply bg-[#f8fafc] text-[#0f172a] antialiased;
+    font-feature-settings: "ss01", "cv11";
+  }
+
+  .font-display {
+    font-family: var(--font-display);
+    font-optical-sizing: auto;
+  }
+
+  button, a, [role="button"] {
+    cursor: pointer;
+  }
+
+  :focus-visible {
+    outline: 2px solid #0284c7;
+    outline-offset: 3px;
+  }
+}
+
+/* Frosted glass on light backgrounds (cream context) */
+.glass-light {
+  background: rgba(255, 255, 255, 0.55);
+  backdrop-filter: blur(16px) saturate(140%);
+  -webkit-backdrop-filter: blur(16px) saturate(140%);
+  border: 1px solid rgba(15, 23, 42, 0.06);
+}
+
+/* Frosted glass on dark imagery (hero overlay context) */
+.glass-dark {
+  background: rgba(8, 47, 73, 0.35);
+  backdrop-filter: blur(20px) saturate(140%);
+  -webkit-backdrop-filter: blur(20px) saturate(140%);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+}
+
+/* Cinematic hero gradient: darkens bottom and left edge for copy legibility */
+.hero-vignette {
+  background:
+    linear-gradient(105deg, rgba(8, 30, 50, 0.72) 0%, rgba(8, 30, 50, 0.35) 45%, rgba(8, 30, 50, 0) 75%),
+    linear-gradient(to top, rgba(8, 30, 50, 0.55) 0%, rgba(8, 30, 50, 0) 40%);
+}
+
+/* Subtle caustic water shimmer for hero image */
+@keyframes shimmer-slow {
+  0%, 100% { transform: scale(1.05) translateX(0); }
+  50% { transform: scale(1.08) translateX(-1%); }
+}
+
+.shimmer-slow {
+  animation: shimmer-slow 18s ease-in-out infinite;
+}
+
+/* Marquee for trust logos */
+@keyframes marquee {
+  0% { transform: translateX(0); }
+  100% { transform: translateX(-50%); }
+}
+
+.marquee-track {
+  animation: marquee 38s linear infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+
+  .shimmer-slow, .marquee-track { animation: none !important; }
+}
